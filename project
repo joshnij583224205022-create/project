@@ -1,0 +1,294 @@
+import java.util.Scanner;
+
+// Parent class
+class Student {
+    String name;
+    int rollNo;
+    String branch;
+    int year;
+    int marks;
+
+    // Constructor
+    Student(String name, int rollNo, String branch, int year, int marks) {
+        this.name = name;
+        this.rollNo = rollNo;
+        this.branch = branch;
+        this.year = year;
+        this.marks = marks;
+    }
+
+    // Calculate grade
+    String getGrade() {
+        if (marks >= 90)
+            return "A+";
+        else if (marks >= 80)
+            return "A";
+        else if (marks >= 70)
+            return "B";
+        else if (marks >= 60)
+            return "C";
+        else if (marks >= 50)
+            return "D";
+        else
+            return "F";
+    }
+
+    void display() {
+        System.out.println("Name       : " + name);
+        System.out.println("Roll No    : " + rollNo);
+        System.out.println("Branch     : " + branch);
+        System.out.println("Year       : " + year);
+        System.out.println("Marks      : " + marks);
+        System.out.println("Grade      : " + getGrade());
+    }
+}
+
+// UG class inherits Student
+class UG extends Student {
+
+    UG(String name, int rollNo, String branch, int year, int marks) {
+        super(name, rollNo, branch, year, marks);
+    }
+
+    void display() {
+        super.display();
+        System.out.println("Category   : UG");
+        System.out.println("Total Years: 4");
+    }
+}
+
+// PG class inherits Student
+class PG extends Student {
+
+    PG(String name, int rollNo, String branch, int year, int marks) {
+        super(name, rollNo, branch, year, marks);
+    }
+
+    void display() {
+        super.display();
+        System.out.println("Category   : PG");
+        System.out.println("Total Years: 2");
+    }
+}
+
+// Main class
+public class StudentManagement {
+
+    static Scanner sc = new Scanner(System.in);
+
+    // Array to store 10 students
+    static Student[] students = new Student[10];
+
+    static int count = 0;
+
+    // Add student
+    static void addStudent() {
+
+        if (count == 10) {
+            System.out.println("Only 10 students can be added.");
+            return;
+        }
+
+        System.out.println("\nEnter Student Details");
+
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Roll No: ");
+        int rollNo = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Branch: ");
+        String branch = sc.nextLine();
+
+        System.out.print("Enter Category (UG/PG): ");
+        String category = sc.nextLine();
+
+        System.out.print("Enter Current Year: ");
+        int year = sc.nextInt();
+
+        System.out.print("Enter Marks: ");
+        int marks = sc.nextInt();
+        sc.nextLine();
+
+        if (category.equalsIgnoreCase("UG")) {
+
+            students[count] =
+                new UG(name, rollNo, branch, year, marks);
+
+        } else if (category.equalsIgnoreCase("PG")) {
+
+            students[count] =
+                new PG(name, rollNo, branch, year, marks);
+
+        } else {
+            System.out.println("Invalid Category.");
+            return;
+        }
+
+        count++;
+
+        System.out.println("Student added successfully!");
+    }
+
+    // Display students
+    static void displayStudents() {
+
+        if (count == 0) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+
+            System.out.println("\n-----------------------------");
+            System.out.println("Student " + (i + 1));
+            System.out.println("-----------------------------");
+
+            students[i].display();
+        }
+    }
+
+    // Search student
+    static void searchStudent() {
+
+        System.out.print("Enter Roll No to search: ");
+        int rollNo = sc.nextInt();
+
+        for (int i = 0; i < count; i++) {
+
+            if (students[i].rollNo == rollNo) {
+
+                System.out.println("\nStudent Found!");
+                System.out.println("-----------------------------");
+
+                students[i].display();
+                return;
+            }
+        }
+
+        System.out.println("Student not found.");
+    }
+
+    // Update student
+    static void updateStudent() {
+
+        System.out.print("Enter Roll No to update: ");
+        int rollNo = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < count; i++) {
+
+            if (students[i].rollNo == rollNo) {
+
+                System.out.print("Enter New Name: ");
+                String name = sc.nextLine();
+
+                System.out.print("Enter New Branch: ");
+                String branch = sc.nextLine();
+
+                System.out.print("Enter New Year: ");
+                int year = sc.nextInt();
+
+                System.out.print("Enter New Marks: ");
+                int marks = sc.nextInt();
+                sc.nextLine();
+
+                if (students[i] instanceof UG) {
+
+                    students[i] =
+                        new UG(name, rollNo, branch, year, marks);
+
+                } else {
+
+                    students[i] =
+                        new PG(name, rollNo, branch, year, marks);
+                }
+
+                System.out.println("Student details updated!");
+                return;
+            }
+        }
+
+        System.out.println("Student not found.");
+    }
+
+    // Delete student
+    static void deleteStudent() {
+
+        System.out.print("Enter Roll No to delete: ");
+        int rollNo = sc.nextInt();
+
+        for (int i = 0; i < count; i++) {
+
+            if (students[i].rollNo == rollNo) {
+
+                for (int j = i; j < count - 1; j++) {
+                    students[j] = students[j + 1];
+                }
+
+                students[count - 1] = null;
+
+                count--;
+
+                System.out.println("Student deleted successfully!");
+                return;
+            }
+        }
+
+        System.out.println("Student not found.");
+    }
+
+    // Main method
+    public static void main(String[] args) {
+
+        while (true) {
+
+            System.out.println("\n================================");
+            System.out.println("     STUDENT MANAGEMENT SYSTEM");
+            System.out.println("================================");
+
+            System.out.println("1. Add Student");
+            System.out.println("2. Display Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Update Student");
+            System.out.println("5. Delete Student");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    addStudent();
+                    break;
+
+                case 2:
+                    displayStudents();
+                    break;
+
+                case 3:
+                    searchStudent();
+                    break;
+
+                case 4:
+                    updateStudent();
+                    break;
+
+                case 5:
+                    deleteStudent();
+                    break;
+
+                case 6:
+                    System.out.println("Program Ended.");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
